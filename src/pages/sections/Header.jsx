@@ -62,8 +62,7 @@ function Header() {
           <span className="mr-4 font-bold text-white">
             {slideIndex + 1} / {totalSlides}
           </span>
-          <span className="mr-4 font-bold text-white"><span className="hidden sm:inline">Progreso: </span>{getPorcentajeTraking()}%</span>
-          {/* // Se quitó temporalmente el botón de menú de la parte superior derecha.  */}
+       
           <FontAwesomeIcon
             icon={faBars}
             size="2x"

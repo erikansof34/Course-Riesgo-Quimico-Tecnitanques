@@ -1,21 +1,23 @@
 import '../templates/styles/EvaluacionCursoTemplate.css';
 import "@fortawesome/fontawesome-free/css/all.min.css";
-import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
+import { faChevronLeft, faTrophy } from "@fortawesome/free-solid-svg-icons";
 import imgEvaluacion from "../assets/img/avatar_neutro.webp"
-import Title from "../pages/components/Title";
-import Subtitle from "../pages/components/Subtitle";
-import Paragraph from "../pages/components/Paragraph";
-import Instruction from "../pages/components/Instruction";
-import Button from "../pages/components/Button";
 import { useMediaQuery } from "react-responsive";
 import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import useStore from "../store";
-import { setArrayValidacionTraking, getArrayValidacionTraking, setPorcentajeTraking, getPorcentajeTraking } from "../traking.js";
+import { setArrayValidacionTraking, getArrayValidacionTraking, setPorcentajeTraking } from "../traking.js";
 import axios from 'axios';
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 
-function EvaluacionCurso() {
+const addNumber = (number) => {
+    const storedArray = getArrayValidacionTraking() || [];
+    if (!storedArray.includes(number)) {
+        setArrayValidacionTraking([...storedArray, number]);
+    }
+};
+
+function Evaluacion() {
     const isMobile = useMediaQuery({ maxWidth: 640 });
     const navigate = useNavigate();
     const isOnDivisor = useStore((state) => state.isOnDivisor);
@@ -24,8 +26,6 @@ function EvaluacionCurso() {
         // Navegar de vuelta a la última diapositiva
         navigate('/slides', { state: { returnFromEvaluation: true } });
     };
-
-    const [porcentaje, setPorcentaje] = useState(0);
 
     useEffect(() => {
         const logEmployeeData = () => {
@@ -38,18 +38,15 @@ function EvaluacionCurso() {
                 }
             })
                 .then((response) => {
-                    const datos = response.data;
-                    if (datos.data_course[0].react_progress_object !== "") {
-                        setArrayValidacionTraking(JSON.parse(datos.data_course[0].react_progress_object));
+                    const progreso = response.data?.data_course?.[0]?.react_progress_object;
+                    if (progreso) {
+                        setArrayValidacionTraking(JSON.parse(progreso));
                         const storedArray = getArrayValidacionTraking();
-                        const sum = storedArray.length;
-                        const porcentajeCalculado = (sum / 28) * 100;
+                        const porcentajeCalculado = (storedArray.length / 28) * 100;
                         setPorcentajeTraking(parseInt(porcentajeCalculado));
-                        setPorcentaje(parseInt(porcentajeCalculado)); // Actualizamos el estado
                     } else {
                         addNumber(1);
                         setPorcentajeTraking(0);
-                        setPorcentaje(0); // Asegurar que porcentaje se actualiza
                     }
                 })
                 .catch((error) => {
@@ -76,62 +73,27 @@ function EvaluacionCurso() {
                     className={`${isOnDivisor === true ? "group-hover:text-main-color text-white" : "group-hover:text-main-color text-secondary-color"} transition-colors px-4 py-2`}
                 />
             </div>
-            {/* <div
-                className="absolute top-5 left-5 cursor-pointer group z-10"
-                onClick={handleGoBack}
-            >
-                <FontAwesomeIcon
-                    icon={faChevronLeft}
-                    size="2x"
-                    className="text-white group-hover:text-purple-500 transition-colors duration-300"
-                />
-            </div> */}
             <div className="flex md:flex-row items-center justify-center w-full max-w-6xl relative" style={{ left: isMobile ? '0' : '4rem', flexDirection: isMobile ? 'column' : 'row', top: isMobile ? '0' : '0' }}>
                 {/* Columna Izquierda (Texto) */}
-                <div className="md:w-1/2 w-full max-w-md mb-8 md:mb-0 text-white text-center md:text-left mb-36 md:mb-0">
-                    <div className="md:mb-6 mb-3 flex justify-center items-center">
-                        <Title>EVALUACIÓN</Title>
-                    </div>
-                    <Paragraph theme='dark' justify={isMobile ? 'justify' : 'justify'}>
-                        Ahora vamos a ver cuánto has aprendido.
-                        Al hacer clic afirmas que eres la misma persona que ha realizado este curso,
-                        y que va a presentar la evaluación.
-                    </Paragraph>
-                    <div className="w-auto justify-center items-center">
-                        <Instruction arrow="down" theme="dark" className="my-4">
-                            {porcentaje >= 70 ? (
-                                "Alcanzaste el puntaje mínimo del 70% y desbloqueaste la evaluación final."
-                            ) : "Tu puntaje actual es del " + porcentaje + "%. No puedes presentar la Evaluación, revisa el módulo y vuelve a intentarlo."}
-                        </Instruction>
-                    </div>
-                    {porcentaje >= 70 ? (
-                        <div className=" flex justify-center items-center">
-                            <button
-                                onClick={() =>
-                                (window.location.href =
-                                    "https://tecnitanques.sofactia.pro/amatia/audit/1737045090/jAuvKf492qe54IdnD7GyJ8MtLKlD21NGcQIxV8fXPuliAwPVoHOg3N57pdWyqxSY")
-                                }
-                                className="flex justify-center items-center bg-button-color hover:bg-button-color/80 rounded-full px-6 py-2 text-white mx-auto md:mx-0 my-4 transition duration-300"
-                            >
-                                <i className="fa fa-check mr-2"></i> Iniciar Evaluación
-                            </button>
+                <div className="md:w-1/2 w-full max-w-md mb-36 md:mb-0 text-white text-left">
+                    <div className="md:mb-6 mb-3">
+                        <h1 className="text-3xl md:text-4xl font-bold text-center text-white flex flex-col items-center mb-6">
+                            <FontAwesomeIcon icon={faTrophy} size="2x" className="mb-3 text-white" />
+                            {/* text-white va en el span: style.css tiene `h1 span { color: var(--grey) }` */}
+                            <span className="text-white">¡Excelente, lo lograste!</span>
+                        </h1>
+                        <div className="flex flex-col gap-4 text-left">
+                            <p style={{ color: '#fff', fontSize: '1.15em' }}>
+                                Has finalizado este curso.
+                            </p>
+                            <p style={{ color: '#fff' }}>
+                                Ahora dirígete al apartado de Evaluación de esta plataforma para completar el proceso.
+                            </p>
                         </div>
-                    ) : null}
-                    {/* <div className=" flex justify-center items-center">
-                        <button
-                            style={{ backgroundColor: '#003454' }}
-                            className="flex justify-center items-center bg-button-color hover:bg-button-color/80 rounded-full px-6 py-2 text-white mx-auto md:mx-0 my-4 transition duration-300"
-                        >
-                            <i className="fa fa-check mr-2"></i> Iniciar Evaluación
-                        </button>
-                    </div> */}
-                    <Paragraph theme='dark' justify={isMobile ? 'justify' : 'center'} className="mt-4">
-                        Recuerda que debes superar el 70% de la valoración para aprobar el módulo.
-                    </Paragraph>
+                    </div>
                 </div>
-
                 {/* Columna Derecha (Imagen Holográfica) */}
-                <div className="md:w-1/2 w-full md:w-[50%] flex justify-center items-center mt-8 md:mt-0">
+                <div className="w-full md:w-[50%] flex justify-center items-center mt-8 md:mt-0">
                     <div className="hologram-container">
                         <div className="hologram-image">
                             <img
@@ -158,58 +120,8 @@ function EvaluacionCurso() {
                     </div>
                 </div>
             </div>
-
-            <style jsx>{`
-        .hologram-container {
-          position: relative;
-          width: 300px;
-          height: 300px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          overflow: visible;
-        }
-        .hologram-image {
-          position: relative;
-          z-index: 2;
-          width: 100%;
-          height: 100%;
-          border-radius: 50%;
-          overflow: hidden;
-          background-color: #003454;
-        }
-        .hologram-ring {
-          position: absolute;
-          top: -5%;
-          left: -5%;
-          right: -5%;
-          bottom: -5%;
-          border: 2px solid #003454;
-          border-radius: 50%;
-          animation: rotate 20s linear infinite;
-        }
-        .hologram-dots {
-          position: absolute;
-          top: -10%;
-          left: -10%;
-          right: -10%;
-          bottom: -10%;
-          background-image: radial-gradient(circle, #003454 2px, transparent 2px);
-          background-size: 20px 20px;
-          opacity: 0.5;
-          animation: rotate 30s linear infinite reverse;
-        }
-        @keyframes rotate {
-          0% {
-            transform: rotate(0deg);
-          }
-          100% {
-            transform: rotate(360deg);
-          }
-        }
-      `}</style>
         </div>
     );
 }
 
-export default EvaluacionCurso;
+export default Evaluacion;

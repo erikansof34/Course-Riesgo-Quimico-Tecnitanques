@@ -217,3 +217,8 @@
   transition: transform 600ms cubic-bezier(.3, .7, .4, 1);
 }
 
+.footer-modal {
+  position: absolute;
+    bottom: 0;
+    justify-self: center;
+}

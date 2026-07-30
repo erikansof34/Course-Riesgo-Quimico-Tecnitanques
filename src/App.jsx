@@ -1,4 +1,4 @@
-import { HashRouter as Router, Route, Routes } from "react-router-dom";
+import { HashRouter as Router, Route, Routes, Navigate } from "react-router-dom";
 
 import Header from "./pages/sections/Header";
 import Index from "./pages/Index";
@@ -25,7 +25,9 @@ function App() {
           <Route path="/introduccion" element={<Introduccion />} />
           <Route path="/introduccion2" element={<Introduccion2 />} />
           <Route path="/slides" element={<Module />} />
-          <Route path="/evaluación" element={<Evaluacion />} />
+          <Route path="/evaluacion" element={<Evaluacion />} />
+          {/* Legacy: la ruta llevaba tilde. El hash percent-encodeado no matcheaba y dejaba la pagina en blanco. */}
+          <Route path="/evaluación" element={<Navigate to="/evaluacion" replace />} />
           {/* Add more routes as needed */}
         </Routes>
       </div>

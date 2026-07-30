@@ -12,17 +12,13 @@ function Drawer({ isOpen, closeDrawer }) {
     "Presentación": "/",
     "Introducción": "/introduccion",
     "Contenido": "/slides",
-    "Evaluación": "/evaluación",
-    "Mis cursos": "https://tecnitanques.sofactia.pro/courses/",
-    "Cerrar sesión": "/",
+    "Evaluación": "/evaluacion"
   };
 
   // Manejar navegación
   const handleNavigation = (route, item) => {
     if (item === "Contenido" && location.pathname === "/slides") {
       window.location.reload();
-    } else if (item === "Mis cursos") {
-      window.location.href = route;
     } else if (route) {
       navigate(route);
       closeDrawer();
@@ -50,14 +46,6 @@ function Drawer({ isOpen, closeDrawer }) {
           <p className="text-green-600 font-bold">
             Bienvenido a su Ruta de Aprendizaje!
           </p>
-          <div className="my-4">
-            <p className="font-bold">
-              Progreso:
-              <span className="bg-green-500 text-white rounded-full px-2 ml-4">
-                {" " + getPorcentajeTraking() + "% "}
-              </span>
-            </p>
-          </div>
           <hr className="h-2 mx-auto my-4" />
           <ul className="space-y-2">
             {[
@@ -65,8 +53,6 @@ function Drawer({ isOpen, closeDrawer }) {
               "Introducción",
               "Contenido",
               "Evaluación",
-              "Mis cursos",
-              "Cerrar sesión",
             ].map((item, index) => (
               <li
                 key={index}
@@ -80,16 +66,7 @@ function Drawer({ isOpen, closeDrawer }) {
             ))}
           </ul>
           <div className="my-4">
-            <hr className="h-2 mx-auto my-4" />
-            <p className="font-bold text-center text-black text-sm">
-              TUS ESTADISTICAS GENERALES
-            </p>
-            <div className="flex justify-start items-center gap-2 ">
-              {/* <img src={RutaIcon} className=" w-12 p-0 m-0" /> */}
-              <p>Has recorrido un {getPorcentajeTraking()}% de tu ruta de aprendizaje.</p>
-            </div>
-            <hr className="h-2 mx-auto my-4" />
-            <div className="bg-zinc-200 p-6">
+            <div className="footer-modal p-6">
               <p className="text-center text-black font-bold text-xs">
                 © Sofactia. powered by Unydos
               </p>

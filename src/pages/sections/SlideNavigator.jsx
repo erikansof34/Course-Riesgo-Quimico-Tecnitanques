@@ -286,7 +286,7 @@ function SlideNavigator() {
       {currentSlide === slides.length - 1 ? (
         <div
           className={`absolute bottom-0 left-1/2 md:right-0 md:top-1/2 md:bottom-auto md:left-auto group md:h-fit transform z-10 -translate-y-1/2 hover:bg-gray-300/50 transition duration-300 rounded-md py-0 md:py-0 cursor-pointer`}
-          onClick={() => navigate('/evaluación')}
+          onClick={() => navigate('/evaluacion')}
         >
           <FontAwesomeIcon
             icon={faChevronRight}
